@@ -21,7 +21,7 @@ create table Borrow(
     book_id int not null,
     borrow_date date default (current_date()),
     return_date date,
-    primary key (reader_id, book_id)
+    primary key (reader_id, book_id),
     foreign key (reader_id) references Reader(reader_id),
     foreign key (book_id) references Book(book_id)
 );
