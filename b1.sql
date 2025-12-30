@@ -1,5 +1,5 @@
+drop database if exists management_lib;
 create database management_lib;
-
 use management_lib;
 
 create table Reader(
@@ -22,6 +22,8 @@ create table Borrow(
     borrow_date date default (current_date()),
     return_date date,
     primary key (reader_id, book_id)
+    foreign key (reader_id) references Reader(reader_id),
+    foreign key (book_id) references Book(book_id)
 );
 
 alter table
@@ -97,3 +99,4 @@ where
 select * from Reader;
 select * from Book;
 select * from Borrow;
+
